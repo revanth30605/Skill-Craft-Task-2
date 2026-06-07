@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task 02 — Competitive Analysis (SWOT) | SkillCraft PM</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117; --surface: #161b22; --surface2: #21262d;
+    --red: #e5383b; --teal: #00b4d8; --gold: #f4a261; --green: #2ec4b6; --purple: #9d4edd;
+    --text: #e6edf3; --muted: #8b949e; --border: #30363d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; padding: 40px 20px; max-width: 1200px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 48px; padding: 40px; border: 1px solid var(--border); background: var(--surface); position: relative; }
+  .header::before { content: 'TASK 02'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #0d1117; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 11px; letter-spacing: 3px; padding: 4px 20px; }
+  .header h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem,5vw,3.2rem); font-weight: 800; line-height: 1.1; }
+  .header h1 span { color: var(--gold); }
+  .header p { color: var(--muted); margin-top: 10px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* APP SELECTOR */
+  .app-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
+  .app-card { background: var(--surface); border: 2px solid var(--border); padding: 24px; text-align: center; cursor: pointer; transition: all 0.2s; }
+  .app-card:hover { border-color: var(--gold); }
+  .app-card.selected { border-color: var(--gold); background: #1a1407; }
+  .app-icon { font-size: 2.5rem; margin-bottom: 10px; }
+  .app-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; }
+  .app-role { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  .app-role.primary { color: var(--gold); }
+  .app-role.competitor { color: var(--red); }
+
+  /* SWOT */
+  .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); border: 1px solid var(--border); margin-bottom: 40px; }
+  .swot-cell { padding: 28px; min-height: 220px; position: relative; overflow: hidden; }
+  .swot-cell.strengths { background: #0a1a0f; }
+  .swot-cell.weaknesses { background: #1a0a0a; }
+  .swot-cell.opportunities { background: #0a0f1a; }
+  .swot-cell.threats { background: #1a120a; }
+  .swot-bg-letter { font-family: 'Syne', sans-serif; font-size: 8rem; font-weight: 800; position: absolute; bottom: -20px; right: -10px; opacity: 0.04; pointer-events: none; }
+  .swot-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .swot-icon { font-size: 1.5rem; }
+  .swot-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; }
+  .swot-cell.strengths .swot-title { color: var(--green); }
+  .swot-cell.weaknesses .swot-title { color: var(--red); }
+  .swot-cell.opportunities .swot-title { color: var(--teal); }
+  .swot-cell.threats .swot-title { color: var(--gold); }
+  .swot-item { font-size: 0.88rem; line-height: 1.6; color: #b0bac5; margin-bottom: 10px; padding-left: 14px; position: relative; }
+  .swot-item::before { content: '→'; position: absolute; left: 0; color: var(--muted); font-size: 0.75rem; top: 2px; }
+
+  /* COMPARISON TABLE */
+  .compare-table { width: 100%; border-collapse: collapse; margin-bottom: 40px; background: var(--surface); }
+  .compare-table th { background: var(--surface2); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; padding: 14px 18px; text-align: left; border-bottom: 2px solid var(--border); }
+  .compare-table th:first-child { color: var(--muted); }
+  .compare-table th.spotify { color: #1db954; }
+  .compare-table th.apple { color: #fc3c44; }
+  .compare-table th.youtube { color: #ff0000; }
+  .compare-table td { padding: 12px 18px; border-bottom: 1px solid var(--border); font-size: 0.88rem; color: var(--muted); }
+  .compare-table td:first-child { color: var(--text); font-weight: 500; }
+  .compare-table tr:hover td { background: var(--surface2); }
+  .badge { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 2px; font-weight: 500; }
+  .badge.yes { background: #0f2a1a; color: var(--green); border: 1px solid #1a4a2a; }
+  .badge.no { background: #2a0a0a; color: var(--red); border: 1px solid #4a1a1a; }
+  .badge.partial { background: #1a180a; color: var(--gold); border: 1px solid #3a320a; }
+
+  /* FEATURE GAP */
+  .feature-gap { background: linear-gradient(135deg, #0a0f1a, var(--surface)); border: 1px solid var(--teal); padding: 32px; margin-bottom: 40px; position: relative; }
+  .feature-gap::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--teal), var(--purple)); }
+  .feature-gap h3 { font-family: 'Syne', sans-serif; font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; }
+  .gap-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.4rem; color: var(--text); margin-bottom: 12px; }
+  .gap-title span { color: var(--teal); }
+  .feature-gap p { font-size: 0.95rem; line-height: 1.8; color: var(--muted); }
+
+  @media(max-width:768px){ .app-row { grid-template-columns:1fr; } .swot-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Competitive Analysis<br><span>(SWOT)</span></h1>
+  <p>Chosen App: Spotify vs Apple Music & YouTube Music</p>
+</div>
+
+<div class="section-title">Apps Under Analysis</div>
+<div class="app-row">
+  <div class="app-card selected">
+    <div class="app-icon">🎵</div>
+    <div class="app-name">Spotify</div>
+    <div class="app-role primary">★ PRIMARY APP</div>
+  </div>
+  <div class="app-card">
+    <div class="app-icon">🎶</div>
+    <div class="app-name">Apple Music</div>
+    <div class="app-role competitor">COMPETITOR 1</div>
+  </div>
+  <div class="app-card">
+    <div class="app-icon">▶️</div>
+    <div class="app-name">YouTube Music</div>
+    <div class="app-role competitor">COMPETITOR 2</div>
+  </div>
+</div>
+
+<div class="section-title">SWOT Analysis — Spotify</div>
+<div class="swot-grid">
+  <div class="swot-cell strengths">
+    <div class="swot-header"><span class="swot-icon">💪</span><span class="swot-title">Strengths</span></div>
+    <div class="swot-item">Best-in-class algorithm-driven playlists (Discover Weekly, Daily Mix)</div>
+    <div class="swot-item">Cross-platform availability — iOS, Android, Web, Desktop, Smart TVs</div>
+    <div class="swot-item">Massive social & sharing features: collaborative playlists, friend activity</div>
+    <div class="swot-item">Largest music catalog: 100M+ songs & 5M+ podcasts</div>
+    <div class="swot-item">Strong free tier that drives paid conversion globally</div>
+    <div class="swot-bg-letter">S</div>
+  </div>
+  <div class="swot-cell weaknesses">
+    <div class="swot-header"><span class="swot-icon">⚠️</span><span class="swot-title">Weaknesses</span></div>
+    <div class="swot-item">No lossless/HiFi audio tier (Apple Music & Tidal offer this free)</div>
+    <div class="swot-item">Artist payout rates remain the lowest among major platforms</div>
+    <div class="swot-item">No native video content support for music videos</div>
+    <div class="swot-item">Premium price comparable to Apple Music but fewer hardware integrations</div>
+    <div class="swot-item">Podcast UX and music UX feel disjointed</div>
+    <div class="swot-bg-letter">W</div>
+  </div>
+  <div class="swot-cell opportunities">
+    <div class="swot-header"><span class="swot-icon">🚀</span><span class="swot-title">Opportunities</span></div>
+    <div class="swot-item">Expand into audiobooks and educational audio content</div>
+    <div class="swot-item">Launch lossless audio tier to compete with Apple Music & Tidal</div>
+    <div class="swot-item">Deeper AI personalization: mood, activity, biometric-linked playlists</div>
+    <div class="swot-item">Partner with fitness platforms (Strava, Apple Health) for workout sync</div>
+    <div class="swot-item">Grow in emerging markets where streaming adoption is rising fast</div>
+    <div class="swot-bg-letter">O</div>
+  </div>
+  <div class="swot-cell threats">
+    <div class="swot-header"><span class="swot-icon">🔥</span><span class="swot-title">Threats</span></div>
+    <div class="swot-item">Apple Music benefits from iOS ecosystem lock-in and Siri integration</div>
+    <div class="swot-item">YouTube Music leverages free video content as a competitive moat</div>
+    <div class="swot-item">Rising licensing costs from major labels squeezing margins</div>
+    <div class="swot-item">TikTok and short-form audio disrupting music discovery habits</div>
+    <div class="swot-item">Apple's ability to restrict Spotify on iOS (App Store fees battle)</div>
+    <div class="swot-bg-letter">T</div>
+  </div>
+</div>
+
+<div class="section-title">Feature Comparison Matrix</div>
+<table class="compare-table">
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th class="spotify">Spotify</th>
+      <th class="apple">Apple Music</th>
+      <th class="youtube">YouTube Music</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>AI Recommendations</td><td><span class="badge yes">✓ Best-in-class</span></td><td><span class="badge partial">~ Good</span></td><td><span class="badge partial">~ Good</span></td></tr>
+    <tr><td>Lossless Audio</td><td><span class="badge no">✗ Not available</span></td><td><span class="badge yes">✓ Free</span></td><td><span class="badge no">✗ Not available</span></td></tr>
+    <tr><td>Music Videos</td><td><span class="badge no">✗ Limited</span></td><td><span class="badge partial">~ Some</span></td><td><span class="badge yes">✓ Full library</span></td></tr>
+    <tr><td>Social Features</td><td><span class="badge yes">✓ Strong</span></td><td><span class="badge no">✗ Minimal</span></td><td><span class="badge no">✗ Minimal</span></td></tr>
+    <tr><td>Free Tier</td><td><span class="badge yes">✓ Ad-supported</span></td><td><span class="badge no">✗ No</span></td><td><span class="badge yes">✓ Ad-supported</span></td></tr>
+    <tr><td>Podcast Integration</td><td><span class="badge yes">✓ Built-in</span></td><td><span class="badge partial">~ Separate app</span></td><td><span class="badge no">✗ No</span></td></tr>
+    <tr><td>Offline Downloads</td><td><span class="badge yes">✓ Premium</span></td><td><span class="badge yes">✓ Premium</span></td><td><span class="badge yes">✓ Premium</span></td></tr>
+    <tr><td>Hardware Integration</td><td><span class="badge partial">~ Via Connect</span></td><td><span class="badge yes">✓ Apple ecosystem</span></td><td><span class="badge partial">~ Google devices</span></td></tr>
+  </tbody>
+</table>
+
+<div class="section-title">Identified Feature Gap</div>
+<div class="feature-gap">
+  <h3>Feature Gap Identified</h3>
+  <div class="gap-title">🎧 Missing: <span>Lossless / Hi-Fi Audio Streaming</span></div>
+  <p>Spotify is the only major streaming platform that does not offer lossless (CD-quality) or Hi-Fi audio streaming. Apple Music and Tidal provide this for free to all subscribers. Audiophiles and music professionals actively avoid or leave Spotify because of this gap. Launching a "Spotify HiFi" tier (even as an add-on) would capture a premium, high-retention user segment and directly close a known competitive disadvantage.</p>
+</div>
+</body>
+</html>
